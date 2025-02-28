@@ -31,14 +31,6 @@ const mercuriusGQLUpload: FastifyPluginCallback<UploadOptions> = (
     request.body = await processRequest(request.raw, reply.raw, options)
   })
 
-  fastify.addHook('onSend', async function (request) {
-    if (!request.mercuriusUploadMultipart) {
-      return
-    }
-
-    await finishedStream(request.raw)
-  })
-
   done()
 }
 
